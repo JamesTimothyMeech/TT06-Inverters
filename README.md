@@ -44,7 +44,9 @@ pip install -r requirements.txt
 make
 ```
 
-This runs the RTL tests, which the `test` workflow also runs on every push. `make GATES=yes` runs the same tests on the gate-level netlist (needs `PDK_ROOT` set and `gate_level_netlist.v` from the GDS build); CI does not run this, so the `test` badge covers RTL only.
+This runs the RTL tests. `make GATES=yes` runs the same tests on the gate-level netlist (needs `PDK_ROOT` set and `gate_level_netlist.v` from the GDS build).
+
+CI runs both on every push: the `test` workflow runs the RTL tests, and the `gl_test` job in the `gds` workflow runs the gate-level tests on the netlist that the GDS build produces.
 
 ### On the real chip
 
